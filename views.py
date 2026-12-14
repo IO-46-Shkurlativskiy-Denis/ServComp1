@@ -11,5 +11,15 @@ def liveness_check():
         "timestamp": datetime.now(timezone.utc).isoformat()
     }), 200
 
+@app.route('/healthz/ready', methods=['GET'])
+def readiness_check():
+    """Перевірка готовності застосунку до обробки трафіку (Readiness)"""
+    # Підключення до БД відсутнє
+    return jsonify({
+        "status": "ready",
+        "database": "not_connected",
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    }), 200
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080)
