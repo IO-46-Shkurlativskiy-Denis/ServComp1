@@ -12,6 +12,7 @@ def liveness_check():
         "timestamp": datetime.now(UTC).isoformat()
     }), 200
 
+
 @app.route('/healthz/ready', methods=['GET'])
 def readiness_check():
     """Перевірка готовності застосунку до обробки трафіку (Readiness)"""
