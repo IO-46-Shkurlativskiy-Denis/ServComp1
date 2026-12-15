@@ -1,0 +1,13 @@
+services:
+  expense-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: expense-app:latest
+    container_name: expense-app
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=8081
+      - TZ=UTC
+    restart: unless-stopped
